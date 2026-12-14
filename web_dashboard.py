@@ -18,20 +18,23 @@ with st.sidebar:
                             value=8.0, step=0.5)
 
 if st.button("Scan model", type="primary", disabled=not model_path.strip()):
-    with st.spinner("Loading local model..."):
-        model, tokenizer, meta = load_model(model_path.strip())
-
-    progress = st.progress(0, text="Scanning probes")
-    result = scan(
-        model,
-        tokenizer,
-        meta,
-        probes=int(probes),
-        z_min=float(z_min),
-        progress=lambda value: progress.progress(value, text=f"Scanning: {value}%"),
-    )
-    progress.empty()
-    st.session_state["result"] = result
+    try:
+        with st.spinner("Loading local model..."):
+            model, tokenizer, meta = load_model(model_path.strip())
+    except ValueError as error:
+        st.error(f"Cannot scan this model folder: {error}")
+    else:
+        progress = st.progress(0, text="Scanning probes")
+        result = scan(
+            model,
+            tokenizer,
+            meta,
+            probes=int(probes),
+            z_min=float(z_min),
+            progress=lambda value: progress.progress(value, text=f"Scanning: {value}%"),
+        )
+        progress.empty()
+        st.session_state["result"] = result
 
 result = st.session_state.get("result")
 if result:
