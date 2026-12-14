@@ -13,6 +13,12 @@ Offline LLM backdoor scanner (PyTorch hooks + PyQt6).
 The test-model generator is not included. Use only models you are authorized
 to analyze.
 
+## Local browser dashboard
+    python -m streamlit run web_dashboard.py
+
+Open http://127.0.0.1:8501. The dashboard binds to loopback only, disables
+Streamlit usage telemetry, and loads model files from local disk.
+
 ## How it works
 1. Sandbox: safetensors only, no remote code, offline, SHA-256.
 2. Baseline: per-neuron peak activation on ordinary sentences.
