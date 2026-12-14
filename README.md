@@ -25,6 +25,11 @@ publishes it as a GitHub Release. Extract the downloaded ZIP and run
 `NeuroFence.exe`. Model files are not included; use a local model folder you
 are authorized to analyze.
 
+## Tests
+Run the offline unit tests with:
+
+    python -m unittest discover -s tests -v
+
 ## Limits
 - It only finds triggers that the probes actually hit. "Pineapple" is in
   wordlists/triggers.txt; unknown or multi-word triggers can be missed.
