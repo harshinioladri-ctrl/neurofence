@@ -1,0 +1,45 @@
+name: Windows desktop release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt pyinstaller
+      - name: Build Windows app
+        run: >
+          pyinstaller
+          --noconfirm
+          --clean
+          --windowed
+          --name NeuroFence
+          --add-data "wordlists;wordlists"
+          --collect-all torch
+          --collect-all transformers
+          --collect-all tokenizers
+          app.py
+      - name: Package app
+        shell: pwsh
+        run: Compress-Archive -Path dist\NeuroFence\* -DestinationPath NeuroFence-Windows.zip
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: NeuroFence-Windows.zip
+          generate_release_notes: true
+          make_latest: true

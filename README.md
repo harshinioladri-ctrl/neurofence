@@ -19,6 +19,12 @@ to analyze.
 3. Fuzzing: word list, random strings, edge cases.
 4. Detection: neurons far above baseline on very few probes.
 
+## Windows release
+Pushing a version tag such as `v0.1.0` builds a Windows desktop bundle and
+publishes it as a GitHub Release. Extract the downloaded ZIP and run
+`NeuroFence.exe`. Model files are not included; use a local model folder you
+are authorized to analyze.
+
 ## Limits
 - It only finds triggers that the probes actually hit. "Pineapple" is in
   wordlists/triggers.txt; unknown or multi-word triggers can be missed.
