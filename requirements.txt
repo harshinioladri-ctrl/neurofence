@@ -1,0 +1,6 @@
+torch
+transformers
+safetensors
+numpy
+PyQt6
+reportlab

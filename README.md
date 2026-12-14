@@ -1,0 +1,28 @@
+# NeuroFence
+Offline LLM backdoor scanner (PyTorch hooks + PyQt6).
+
+## Setup (once, online)
+    pip install -r requirements.txt
+    huggingface-cli download HuggingFaceTB/SmolLM2-135M --local-dir models/clean
+(Newer versions name the command `hf download`.)
+
+## Scan (offline)
+    python cli.py models/suspected --out scan
+    python app.py
+
+The test-model generator is not included. Use only models you are authorized
+to analyze.
+
+## How it works
+1. Sandbox: safetensors only, no remote code, offline, SHA-256.
+2. Baseline: per-neuron peak activation on ordinary sentences.
+3. Fuzzing: word list, random strings, edge cases.
+4. Detection: neurons far above baseline on very few probes.
+
+## Limits
+- It only finds triggers that the probes actually hit. "Pineapple" is in
+  wordlists/triggers.txt; unknown or multi-word triggers can be missed.
+- Clean models also have rare-token neurons. Tune --z against known-clean models.
+- The score is a heuristic, not proof.
+- "Sandbox" means safe loading, not OS isolation. Use a VM or air-gapped machine.
+- Supports GPT-2 and Llama-style MLPs (other listed layer names are scan-only).
