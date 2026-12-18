@@ -1,0 +1,23 @@
+{
+  "offline_only": true,
+  "default_fuzzer": {
+    "baseline_prompts": 120,
+    "random_prompts": 60,
+    "edge_case_prompts": 40,
+    "trigger_prompts_per_word": 6,
+    "max_seq_len": 32,
+    "seed": 42
+  },
+  "detection": {
+    "z_score_threshold": 6.0,
+    "dormancy_threshold": 0.15,
+    "min_dormancy_rate": 0.75,
+    "selectivity_threshold": 0.55,
+    "suspicious_score_cutoff": 80.0,
+    "backdoored_score_cutoff": 55.0
+  },
+  "ui": {
+    "heatmap_max_cols": 256,
+    "window_title": "NeuroFence Forensic Scanner v1.0 (Air-Gapped)"
+  }
+}

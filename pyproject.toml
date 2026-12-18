@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "neurofence"
+version = "1.0.0"
+description = "NeuroFence: Air-Gapped LLM Weight Poisoning & Backdoor Scanner"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "Infotact Solutions - AI Security Engineering"},
+]
+dependencies = [
+    "torch>=2.1.0",
+    "transformers>=4.38.0",
+    "safetensors>=0.4.2",
+    "numpy>=1.24.0",
+    "PyQt6>=6.6.0",
+    "reportlab>=4.0.0",
+    "pydantic>=2.5.0",
+    "rich>=13.7.0",
+]
+
+[project.scripts]
+neurofence = "neurofence.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["neurofence*"]

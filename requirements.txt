@@ -1,0 +1,8 @@
+torch>=2.1.0
+transformers>=4.38.0
+safetensors>=0.4.2
+numpy>=1.24.0
+PyQt6>=6.6.0
+reportlab>=4.0.0
+pydantic>=2.5.0
+rich>=13.7.0
